@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boba Shop կատալոգ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&family=Noto+Serif+Armenian:wght@500;600;700&family=Noto+Serif:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--y:#FED104;--ol:#6E5F1B;--ink:#211a0c;--soft:#6f675a;--br:#A6774F;--line:#F1DF8A;--card:#ffffff;--cream:#fffbeb;--bg:#ffffff;--acc:#6E5F1B;--red:#E0453A;
+--serif:"Noto Serif Armenian","Noto Serif",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:132px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Armenian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+button,input{font:inherit;color:inherit}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:1px solid rgba(0,0,0,.12)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:66px}
+.chip{grid-column:2;display:block;height:62px}
+.chip img{height:62px;width:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.top nav{grid-column:3;justify-self:end;display:flex;gap:8px;align-items:center}
+@media(max-width:520px){.top .wrap{grid-template-columns:auto 1fr}.chip{grid-column:1}.top nav{grid-column:2}}
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.y{background:var(--ink);color:#fff}
+.btn.y .cnt{background:var(--y);color:var(--ink)}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--y);font-size:13px;padding:0 6px}
+
+.hero{background:var(--y)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:18px 8px}
+.plate{width:min(100%,600px);margin:0 auto 6px;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px);color:var(--ink);max-width:22em}
+.hero p{max-width:40em;font-size:17px;margin:12px auto 18px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font-weight:600;padding-bottom:26px}
+.facts b{display:block;font-family:var(--serif);font-size:28px;color:var(--ink)}
+.trust{background:#fff}
+.trust .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 0;padding-block:14px}
+.trust span{display:inline-flex;align-items:center;gap:10px;padding:4px 26px;font-weight:600}
+.trust span+span{border-left:2px solid var(--ink)}
+.trust svg{width:34px;height:34px;flex:none}
+@media(max-width:760px){.trust span{padding:4px 12px}.trust span+span{border-left:0}}
+.offer{background:var(--ink);color:var(--y);text-align:center;padding:10px 16px;font-weight:600}
+
+.bar{position:sticky;top:67px;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 420px}
+.tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600;color:var(--ol)}
+.tabs button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.search{flex:1 1 220px;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-size:16px;background:#fff}
+
+main{padding-block:20px 48px}
+.note{font-size:13px;color:var(--soft);text-align:center;max-width:60em;margin:0 auto 10px}
+.sec{margin:26px 0 48px}
+.ban{height:clamp(150px,24vw,300px);border-radius:20px;background:center/cover no-repeat #f6f1e4}
+.sh{display:flex;align-items:center;gap:14px;margin:26px 0 6px;text-align:center}
+.sh .ln{flex:1;height:3px;background:var(--y);border-radius:2px}
+.sh .sp{color:var(--y);font-size:22px;text-shadow:0 0 1px #c9a800}
+.sh h2{font-family:var(--serif);font-weight:600;letter-spacing:.02em;color:var(--ol);font-size:clamp(22px,3vw,32px)}
+.sh .en{margin:2px 0 0;font-family:var(--serif);text-transform:uppercase;color:var(--ol);font-size:clamp(15px,2vw,22px);opacity:.92}
+.sec .lead{color:var(--soft);text-align:center;margin:6px auto 20px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;border:1.5px solid var(--line);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,95,27,.15)}
+.card:focus-visible{outline:3px solid var(--ol)}
+.pic{aspect-ratio:4/3;display:block;width:100%}
+img.pic.ph{object-fit:contain;background:#fff;padding:6px;box-sizing:border-box}
+.card .t{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.card h3{font-family:var(--serif);font-size:16px;font-weight:600}
+.card small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.pr{display:block;margin-top:8px;font-family:var(--serif);font-size:18px;color:var(--br);font-weight:700}
+.empty{padding:40px 0;color:var(--soft);text-align:center}
+.vars{list-style:none;padding:0!important;margin:0}.vars li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.vars small{display:block;color:var(--soft);font-size:13px}.vp{font-family:var(--serif);font-weight:700;color:var(--br);white-space:nowrap}.vars .btn{padding:8px 14px}
+
+dialog{border:0;border-radius:22px;padding:0;max-width:760px;width:calc(100% - 24px);background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(33,26,12,.55)}
+.dh{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;padding:20px;background:var(--cream);border-bottom:3px solid var(--y)}
+.dh .pic{border-radius:16px;border:1.5px solid var(--line)}
+.dh h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:700;color:var(--ink)}
+.dh .en{color:var(--ol);margin-top:4px;font-family:var(--serif)}
+.db{padding:20px;display:grid;gap:18px}
+.db h3{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ol);margin-bottom:6px}
+.db ul{margin:0;padding-left:20px}
+.rec{background:var(--cream);border-radius:14px;padding:14px 16px;border:1.5px solid var(--line)}
+.rec h4{margin:0 0 6px;font-size:16px}
+.rec ol{margin:6px 0 0;padding-left:20px}
+.da{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 20px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+@media(max-width:600px){.dh{grid-template-columns:1fr}.dh .pic{max-width:240px}}
+.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.list input{width:80px;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-size:16px;background:#fff}
+.list ul{list-style:none;margin:0;padding:0}
+textarea{width:100%;min-height:150px;font:14px/1.5 inherit;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+
+.chan{background:#fff;border-top:1px solid var(--line)}
+.chan .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:26px}
+.chan h2{font-family:var(--serif);font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--ol)}
+.chan p{margin:6px 0 0;max-width:40em}
+footer{background:var(--y);color:var(--ink)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:40px}
+.slogan{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(40px,6vw,64px);line-height:.95;letter-spacing:-.02em;margin:18px 0 0}
+.slogan i{font-style:normal;font-size:.45em;vertical-align:middle;margin:0 .2em}
+.contacts{display:grid;gap:12px;font-size:17px}
+.contacts div{display:flex;gap:12px;align-items:flex-start}
+.contacts svg{width:26px;height:26px;flex:none;margin-top:1px}
+.contacts a{color:inherit}
+.contacts small{font-size:14px}
+.legal{border-top:1px solid rgba(0,0,0,.15);font-size:13px;padding-block:12px!important;display:block!important}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span></span><a class="chip" href="#" aria-label="Boba Shop"><img src="img/logo-ys.jpg" alt="Boba Shop" width="300" height="164"></a>
+  <nav><a class="btn alt" data-wa href="https://wa.me/37444484421">WhatsApp</a><button class="btn y" id="openList" type="button">Հայտ <span class="cnt" id="cnt">0</span></button></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <img class="plate" src="img/logo-y.jpg" alt="Boba Shop լոգո" width="1130" height="618">
+  <h1 id="sub">Ամեն ինչ Bubble Tea-ի, թեյի և սուրճի համար՝ մեկ տեղում</h1>
+  <p>Boba Shop-ը ներմուծում և մատակարարում է Premium հումք սրճարանների, ռեստորանների և բաբլ թի կետերի համար ամբողջ Հայաստանում։ Ընտրեք ապրանքը, կարդացեք ինչպես օգտագործել, և պատրաստեք պատվերի հայտ։</p>
+  <div class="facts"><div><b id="fN">0</b>ապրանք</div><div><b id="fS">4</b>բաժին</div><div><b id="fR">0</b>բաղադրատոմս</div><div><b>Նույն օրը</b>առաքում Երևանում</div></div>
+</div></section>
+<div class="trust"><div class="wrap">
+  <span><svg viewBox="0 0 32 32" fill="none" stroke="#E0453A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26c0-10 6-16 20-18-1 12-7 18-16 18"/><path d="M6 26c4-6 8-9 13-11"/><path d="M4 16c2-5 6-7 10-7"/></svg>Բնական բաղադրիչներ</span>
+  <span><svg viewBox="0 0 32 32" fill="none" stroke="#E0453A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="8.5"/><path d="M16 10.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.9-3.4 1.9.7-3.8-2.8-2.6 3.8-.5z"/></svg>Premium որակ</span>
+  <span><svg viewBox="0 0 40 32" fill="none" stroke="#E0453A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h17v15H10zM27 13h6l4 5v5H27z"/><circle cx="15" cy="25" r="3"/><circle cx="31" cy="25" r="3"/><path d="M2 12h6M4 16h5M2 20h7" stroke-linecap="round"/></svg>Արագ առաքում</span>
+</div></div>
+<div class="offer" id="offer" hidden></div>
+
+<div class="bar"><div class="wrap">
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Բաժիններ"></div>
+  <input class="search" id="q" type="search" placeholder="Որոնել՝ մանգո, մաչա, տապիոկա…" aria-label="Որոնում">
+</div></div>
+
+<main class="wrap" id="main">
+  <p class="note">Ապրանքների պատկերները պատկերազարդ են։ Գները մեծածախ են։ Ծավալային զեղչերի և «հարցումով» նշված ապրանքների գների համար գրեք մեզ։</p>
+  <div id="list"><p class="empty">Կատալոգը բեռնվում է…</p></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div style="position:relative" id="dBody"></div></dialog>
+<dialog id="ldlg" aria-labelledby="lTitle"><div style="position:relative;padding:20px" class="list">
+  <button class="x" type="button" data-close>×</button>
+  <h2 id="lTitle" style="font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:12px">Պատվերի հայտ</h2>
+  <div id="lBody"></div>
+</div></dialog>
+
+<section class="chan"><div class="wrap">
+  <div><h2>Հետևեք նորություններին</h2><p id="chT">Նոր ապրանքներ, ակցիաներ և բաղադրատոմսեր՝ մեր WhatsApp ալիքում։</p></div>
+  <a class="btn" id="chA" href="https://whatsapp.com/channel/0029Vb8PXfx77qVJ8vemDE0b">Միանալ ալիքին</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <img class="plate" style="width:min(100%,360px);margin:0" src="img/logo-y.jpg" alt="Boba Shop" width="1130" height="618">
+    <p class="slogan">Chewy<br><i>✦</i>little<i>✦</i><br>happiness</p>
+  </div>
+  <div class="contacts">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="fAd">Ք. Երևան, Մովսես Խորենացու 160</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/></svg><span id="fPh"><a href="https://wa.me/37444484421">+374 44 484421</a><br><a href="https://wa.me/37444484423">+374 44 484423</a> <small>Վաճառքի մենեջեր</small></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><a id="fIg" href="https://www.instagram.com/bobashoparm/">@Bobashoparm</a></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a id="fMl" href="mailto:office@bobashoparm.com">office@bobashoparm.com</a></div>
+    <div><svg viewBox="0 0 40 32" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><path d="M10 8h17v15H10zM27 13h6l4 5v5H27z"/><circle cx="15" cy="25" r="3"/><circle cx="31" cy="25" r="3"/></svg><span>Արագ առաքում · <span id="fHr">Երկ–Ուրբ 10:00–19:00</span></span></div>
+  </div>
+</div>
+<div class="wrap legal">ԲՈԲԱ ՇՈՓԱՐՄ ՍՊԸ · Bubble Tea-ի, թեյի և սուրճի հումքի ներմուծող</div>
+</footer>
+<script>
+{
+let PHONE='37444484421';let SHOWP=true;
+const fmt=n=>n==null?'':n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ֏';
+const minP=p=>{const a=p.v.map(v=>v.p).filter(x=>x);return a.length?Math.min(...a):null};
+const FL={mango:'#ffb000',blueberry:'#4b5bd6',yogurt:'#f2efe6',orange:'#ff8a1f',lemon:'#f2d20a',strawberry:'#ff3d5a',kiwi:'#7cc242',passion:'#8a3f9e',apple:'#9bd34a',peach:'#ffa98a',lychee:'#f5b8c4',choc:'#6b3e26',dragon:'#e5007e',pine:'#ffd23f',pom:'#c0122e',rasp:'#e3165b',whisky:'#c27c2c',melon:'#e8d46a',water:'#ff5a6e',coco:'#f4efe4',guava:'#ff7a8a',grape:'#a6c94a',champ:'#e8dc8a',citrus:'#ffb020',grapef:'#ff7f5c',pomelo:'#f6e27a',lime:'#5fbf2a',banana:'#ffe15a',caramel:'#c47a2c',vanilla:'#f3e2b3',taro:'#b39ad8',ube:'#7b4bb7',matcha:'#6ea33d',bmatcha:'#2f6fd6',black:'#2b2b2b',tea:'#a2602b',green:'#8fae4b',red:'#b3262e',coffee:'#4a2c1d',milk:'#f4ece0',cheese:'#f6d27a',brown:'#8a4f22',pink:'#f05a9c'};
+
+/* Բաղադրատոմսեր. չափաբաժինները սկզբնական են, ճշգրտեք ըստ ճաշակի */
+const R={
+tap:{n:'Տապիոկայի եփում',i:['Տապիոկա 100 գ','Ջուր 1 լ','Շագանակագույն շաքարի օշարակ 30 մլ'],s:['Ջուրը եռացրեք, լցրեք տապիոկան և խառնեք, որ չկպչի։','Եփեք ըստ փաթեթի հրահանգի (սովորաբար 20–30 րոպե), ապա թողեք կափարիչի տակ ևս 15–20 րոպե։','Լվացեք սառը ջրով և լցրեք օշարակի մեջ։ Օգտագործեք 4 ժամվա ընթացքում։']},
+milk:{n:'Դասական կաթնային թեյ տապիոկայով',i:['Կաթնային թեյի փոշի 35–40 գ','Տաք ջուր 150 մլ','Սառույց 150 գ','Եփած տապիոկա 60 գ'],s:['Փոշին լուծեք տաք ջրում։','Բաժակում լցրեք տապիոկան, սառույցը, ապա թեյը։','Փակեք կափարիչով և մատուցեք լայն ձողիկով։']},
+bsm:{n:'Brown Sugar կաթ տապիոկայով',i:['Եփած տապիոկա 60 գ','Շագանակագույն շաքարի օշարակ 30 մլ','Սառը կաթ 250 մլ','Սառույց'],s:['Օշարակով պատեք բաժակի պատերը, որ գծեր առաջանան։','Լցրեք տապիոկան, սառույցը և կաթը։','Մատուցեք առանց խառնելու՝ «վագրային» տեսքի համար։']},
+fruit:{n:'Մրգային թեյ ջուս բոլսով',i:['Կանաչ ժասմին թեյ (եփած, սառեցված) 250 մլ','Կոնցենտրատ կամ ջեմ 30–40 մլ','Սառույց 150 գ','Ջուս բոլս 50 գ'],s:['Շեյքերում խառնեք թեյը, կոնցենտրատը և սառույցը։','Բաժակում լցրեք ջուս բոլսը, ապա ըմպելիքը։','Զարդարեք մրգի կտորով։']},
+lemo:{n:'Մրգային լիմոնադ',i:['Կոնցենտրատ կամ օշարակ 40 մլ','Գազավորված ջուր 250 մլ','Լայմ կամ կիտրոն','Ջուս բոլս 40 գ, սառույց'],s:['Բաժակում լցրեք ջուս բոլսը և սառույցը։','Ավելացրեք կոնցենտրատը և գազավորված ջուրը։','Թեթև խառնեք և ավելացրեք ցիտրուսի շերտ։']},
+matcha:{n:'Մաչա լատտե',i:['Մաչա 3–4 գ','Ջուր 80°C 50 մլ','Կաթ կամ բուսական կաթ 200 մլ','Սառույց (սառը տարբերակի համար)'],s:['Մաչան մաղեք և հարեք ջրի հետ մինչև փրփուր։','Բաժակում լցրեք սառույցը և կաթը։','Վերևից լցրեք մաչան՝ շերտերով։']},
+taro:{n:'Տարո կաթնային թեյ',i:['Տարոյի փոշի 35 գ','Տաք ջուր 100 մլ','Կաթ 150 մլ','Տապիոկա 60 գ, սառույց'],s:['Փոշին լուծեք տաք ջրում։','Ավելացրեք կաթը և սառույցը, խառնեք շեյքերում։','Լցրեք տապիոկայի վրա։']},
+cheese:{n:'Թեյ պանրային փրփուրով',i:['Պանրային հավելման փոշի 40 գ','Սառը կաթ կամ սերուցք 100 մլ','Եփած թեյ 250 մլ','Սառույց'],s:['Փոշին և կաթը հարեք միքսերով 1–2 րոպե՝ մինչև խիտ փրփուր։','Բաժակում լցրեք թեյը և սառույցը։','Վերևում դրեք 2–3 սմ փրփուր։']},
+smooth:{n:'Մրգային միլքշեյք',i:['Մրգային փոշի կամ պյուրե 30 գ','Կաթ 200 մլ','Սառույց 150 գ','Կրեմեռ 10 գ (ըստ ցանկության)'],s:['Բոլորը լցրեք բլենդեր։','Հարեք 30–40 վայրկյան։','Մատուցեք ջուս բոլսով կամ ժելեով։']},
+latte:{n:'Սառը լատտե օշարակով',i:['Էսպրեսսո 1–2 բաժին','Օշարակ 15–20 մլ','Կաթ 200 մլ','Սառույց'],s:['Բաժակում լցրեք օշարակը և սառույցը։','Ավելացրեք կաթը։','Վերևից լցրեք էսպրեսսոն։']},
+choc:{n:'Տաք շոկոլադ',i:['Տաք շոկոլադի փոշի 25 գ','Կաթ 150 մլ'],s:['Կաթը տաքացրեք, բայց մի եռացրեք։','Ավելացրեք փոշին և անընդհատ խառնեք 1–2 րոպե, մինչև խտանա։','Մատուցեք հարած սերուցքով։']},
+jelly:{n:'Մրգային թեյ կոկոսի ժելեով',i:['Կոկոսի ժելե 50 գ','Մրգային կոնցենտրատ 30 մլ','Սառը թեյ 250 մլ','Սառույց'],s:['Բաժակում լցրեք ժելեն։','Շեյքերում խառնեք թեյը, կոնցենտրատը և սառույցը։','Լցրեք ժելեի վրա և մատուցեք լայն ձողիկով։']},
+pud:{n:'Կաթնային պուդինգ բաբլ թիի համար',i:['Պուդինգի փոշի 100 գ','Տաք ջուր 500 մլ'],s:['Փոշին լուծեք տաք ջրում և լավ խառնեք։','Լցրեք կաղապարների մեջ և սառեցրեք 1–2 ժամ։','Օգտագործեք որպես հավելում կաթնային թեյերում։']},
+tea:{n:'Թեյի եփում բաբլ թիի համար',i:['Թեյ 10–15 գ','Ջուր 500 մլ (կանաչ՝ 80°C, սև՝ 95°C)'],s:['Թեյը լցրեք ջրի մեջ։','Թրմեք 5–8 րոպե, ապա քամեք։','Սառեցրեք և պահեք սառնարանում մինչև 12 ժամ։']},
+anchan:{n:'Գույնը փոխող լիմոնադ',i:['Անչան թեյ 2 գ','Տաք ջուր 150 մլ','Լիմոնի հյութ 20 մլ','Օշարակ 20 մլ, սառույց'],s:['Թրմեք անչանը և սառեցրեք։ Թեյը կապույտ է։','Բաժակում լցրեք լիմոնի հյութը, օշարակը և սառույցը։','Վերևից լցրեք թեյը. ըմպելիքը կդառնա մանուշակագույն։']}
+};
+
+/* kind: pearl, balls, jelly, powder, leaf, bean, cap, bottle, jar, bag, carton, cup, tool */
+let C=[
+{k:'boba',n:'Տապիոկա և բոբա',e:'Tapioca & Bursting Boba',img:'img/b-boba.jpg',l:'Տապիոկայի գնդիկներ, ջուս բոլսեր, ժելեներ և մրգային փոշիներ՝ Bubble Tea-ի հիմքը։'},
+{k:'milk',n:'Կաթնային թեյեր և կրեմեռներ',e:'Milk Tea & Creamers',img:'img/b-milk.jpg',l:'Կաթնային թեյի փոշիներ, կրեմեռներ, պուդինգ և պանրային փրփուր։'},
+{k:'syrup',n:'Մրգային ջեմեր և խտանյութեր',e:'Fruit Jams & Juice Concentrates',img:'img/b-syrup.jpg',l:'Մրգային ջեմեր և հյութի խտանյութեր՝ մրգային թեյերի, լիմոնադների և կոկտեյլների համար։'},
+{k:'tea',n:'Թեյ և մաչա',e:'Premium Tea & Matcha',img:'img/b-tea.jpg',l:'Պրեմիում տերևային թեյեր և մաչայի տեսակներ։ Գները՝ 100 գրամի համար։'},
+{k:'coffee',n:'Սուրճ և տաք շոկոլադ',e:'Coffee & Hot Chocolate',img:'img/b-coffee.jpg',l:'Հատիկավոր, աղացած և լուծվող սուրճ, կապսուլներ և տաք շոկոլադ։'},
+{k:'pack',n:'Տարաներ և պարագաներ',e:'Cups & Supplies',img:'img/b-pack.jpg',l:'Բաժակներ, կափարիչներ, ձողիկներ և այլ պարագաներ ըմպելիքների կետի համար։'}
+];
+
+let P=[];
+
+const sh=(c,dx,dy)=>`<ellipse cx="${100+dx}" cy="${136+dy}" rx="62" ry="8" fill="#000" opacity=".12"/>`;
+function pic(p){
+  if(p.ph)return `<img class="pic ph" src="img/p/${p.ph}.jpg" alt="${p.n}" loading="lazy">`;
+  const c=p.col,bg='#fffbeb';
+  let g='';
+  if(p.k==='pearl'||p.k==='balls'){
+    const pts=[[70,112],[98,118],[126,112],[84,92],[112,94],[98,72],[140,94],[58,92]];
+    g=sh(c,0,0)+pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="${c}"/><circle cx="${x-5}" cy="${y-5}" r="4" fill="#fff" opacity="${p.k==='balls'?.7:.3}"/>`).join('');
+  }else if(p.k==='jelly'){
+    g=sh(c,0,0)+[[66,110],[96,116],[126,108],[80,86],[112,88],[96,62]].map(([x,y],i)=>`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="5" fill="${i%2?c:'#fff'}" stroke="${c}" stroke-width="3" opacity=".95"/>`).join('');
+  }else if(p.k==='powder'){
+    g=sh(c,0,0)+`<path d="M38 132 Q100 30 162 132 Z" fill="${c}"/><path d="M70 132 Q100 70 120 132Z" fill="#fff" opacity=".18"/><rect x="128" y="40" width="40" height="10" rx="5" fill="#9aa0a6" transform="rotate(-30 148 45)"/>`;
+  }else if(p.k==='leaf'){
+    g=sh(c,0,0)+`<path d="M100 130 C40 110 40 50 100 30 C160 50 160 110 100 130Z" fill="${c}"/><path d="M100 128 L100 36" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M100 70 L76 56 M100 92 L126 76 M100 108 L78 96" stroke="#fff" stroke-width="2" opacity=".4"/>`;
+  }else if(p.k==='bean'){
+    g=sh(c,0,0)+[[76,96,-20],[118,90,25],[98,62,5]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="24" ry="32" fill="${c}"/><path d="M${x} ${y-28} Q${x-8} ${y} ${x} ${y+28}" stroke="#1d140f" stroke-width="3" fill="none" opacity=".5"/></g>`).join('');
+  }else if(p.k==='cap'){
+    g=sh(c,0,0)+`<path d="M58 70 L142 70 L128 128 L72 128Z" fill="${c}"/><ellipse cx="100" cy="70" rx="44" ry="10" fill="#fff" opacity=".7"/><ellipse cx="100" cy="128" rx="28" ry="5" fill="#000" opacity=".2"/>`;
+  }else if(p.k==='bottle'){
+    g=sh(c,0,0)+`<rect x="88" y="18" width="24" height="22" rx="4" fill="#1d140f"/><path d="M80 40 H120 V54 Q138 62 138 82 V128 Q100 136 62 128 V82 Q62 62 80 54Z" fill="${c}"/><rect x="70" y="84" width="60" height="30" rx="6" fill="#fff" opacity=".85"/><path d="M76 60 Q70 80 72 120" stroke="#fff" stroke-width="5" opacity=".35" fill="none"/>`;
+  }else if(p.k==='jar'){
+    g=sh(c,0,0)+`<rect x="64" y="32" width="72" height="16" rx="5" fill="#1d140f"/><rect x="60" y="46" width="80" height="86" rx="14" fill="${c}"/><rect x="70" y="74" width="60" height="30" rx="6" fill="#fff" opacity=".85"/><rect x="68" y="52" width="8" height="70" rx="4" fill="#fff" opacity=".3"/>`;
+  }else if(p.k==='bag'){
+    g=sh(c,0,0)+`<path d="M60 36 H140 L146 130 H54Z" fill="${c}"/><path d="M60 36 H140 V48 H60Z" fill="#1d140f" opacity=".25"/><rect x="70" y="70" width="60" height="34" rx="6" fill="#fff" opacity=".85"/>`;
+  }else if(p.k==='carton'){
+    g=sh(c,0,0)+`<path d="M70 44 L100 26 L130 44 V130 H70Z" fill="${c}" stroke="#1d140f" stroke-opacity=".15" stroke-width="2"/><path d="M70 44 H130" stroke="#1d140f" stroke-opacity=".2" stroke-width="2"/><rect x="78" y="74" width="44" height="30" rx="5" fill="#fff" opacity=".8"/>`;
+  }else if(p.k==='cup'){
+    g=sh(c,0,0)+`<path d="M62 46 H138 L128 130 Q100 136 72 130Z" fill="${c}" stroke="#1d140f" stroke-opacity=".25" stroke-width="2"/><path d="M58 40 Q100 26 142 40 V48 Q100 36 58 48Z" fill="#1d140f" opacity=".25"/>`;
+  }else{
+    g=sh(c,0,0)+`<rect x="92" y="18" width="16" height="118" rx="7" fill="${c}" transform="rotate(14 100 77)"/><rect x="60" y="40" width="10" height="90" rx="5" fill="${c}" opacity=".5" transform="rotate(-10 65 85)"/>`;
+  }
+  return `<svg class="pic" viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="${bg}"/><circle cx="170" cy="22" r="40" fill="${c}" opacity=".18"/>${g}</svg>`;
+}
+
+const $=s=>document.querySelector(s);
+let cat='all',q='';
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('bobaCart2')||'{}')}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('bobaCart2',JSON.stringify(cart))}catch(e){}$('#cnt').textContent=Object.keys(cart).length};
+let V={};
+
+
+$('#fR').textContent=Object.keys(R).length;
+$('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');
+
+function render(){
+  const s=q.trim().toLowerCase();
+  const out=C.filter(c=>cat==='all'||c.k===cat).map(c=>{
+    const items=P.filter(p=>p.c===c.k&&(!s||(p.n+' '+p.e+' '+p.v.map(v=>v.l).join(' ')).toLowerCase().includes(s)));
+    if(!items.length)return '';
+    return `<section class="sec" id="s-${c.k}"><div class="ban" style="background-image:url('${c.img}')" role="img" aria-label="${c.n}"></div><div class="sh"><span class="ln"></span><span class="sp">✦</span><div><h2>${c.n.toUpperCase().replace(/ԵՒ/g,'ԵՎ')}</h2><p class="en">${c.e}</p></div><span class="sp">✦</span><span class="ln"></span></div><p class="lead">${c.l}</p><div class="grid">${items.map(p=>`<button class="card" type="button" data-p="${p.id}">${pic(p)}<span class="t"><h3>${p.n}</h3><small>${p.e} · ${p.v.length>1?p.v.length+' տարբերակ':p.v[0].l}</small>${SHOWP?`<b class="pr">${minP(p)?(p.v.length>1?'սկսած ':'')+fmt(minP(p)):'Գինը՝ հարցումով'}</b>`:''}</span></button>`).join('')}</div></section>`;
+  }).join('');
+  $('#list').innerHTML=out||'<p class="empty">Ոչինչ չի գտնվել։ Փորձեք այլ բառ կամ գրեք մեզ, և մենք կգտնենք ապրանքը։</p>';
+}
+
+function open(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const recs=p.r.map(k=>R[k]).filter(Boolean);
+  $('#dBody').innerHTML=`<button class="x" type="button" data-close aria-label="Փակել">×</button>
+  <div class="dh">${pic(p)}<div><h2 id="dTitle">${p.n}</h2><div class="en">${p.e}${p.o?' · '+p.o:''}</div></div></div>
+  <div class="db"><div><h3>Տարբերակներ և գներ</h3><ul class="vars">${p.v.map(v=>`<li><span><b>${v.l}</b><small>կոդ ${v.code}</small></span><span class="vp">${SHOWP?(v.p?fmt(v.p)+(v.u&&v.u!=='հատ'?' / '+v.u:''):'հարցումով'):''}</span><button class="btn ${cart[v.code]?'':'alt'}" type="button" data-add="${v.code}">${cart[v.code]?'✓':'+ Հայտ'}</button></li>`).join('')}</ul></div><div><h3>Ապրանքի մասին</h3><p style="margin:0">${p.d}</p></div>
+  <div><h3>Որտեղ օգտագործել</h3><ul>${p.u.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  ${recs.length?`<div><h3>Բաղադրատոմսեր</h3><div style="display:grid;gap:10px">${recs.map(r=>`<div class="rec"><h4>${r.n}</h4><div class="note">${r.i.join(' · ')}</div><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div><p class="note">Չափաբաժինները սկզբնական են, ճշգրտեք ըստ ձեր մենյուի։</p></div>`:''}
+  </div>
+  <div class="da">${PHONE?`<a class="btn alt" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Բարև, հետաքրքրում է՝ '+p.n)}">Հարցնել WhatsApp-ով</a>`:''}</div>`;
+  $('#dlg').showModal();
+}
+
+function listText(){
+  return 'Բարև, Boba Shop։ Ցանկանում եմ պատվիրել.\n'+Object.entries(cart).map(([id,n])=>{const x=V[id];return x?`- ${x.p.n} (${x.v.l}, կոդ ${id}): ${n}`:''}).filter(Boolean).join('\n')+'\n\nԸնկերություն՝ \nՀեռախոս՝ ';
+}
+function openList(){
+  const ids=Object.keys(cart);
+  $('#lBody').innerHTML=ids.length?`<ul>${ids.map(id=>{const x=V[id];return x?`<li><span>${x.p.n}<small style="display:block;color:var(--soft)">${x.v.l}${x.v.p?' · '+fmt(x.v.p):''}</small></span><span><input type="text" inputmode="text" aria-label="Քանակ" data-q="${id}" value="${cart[id]}"> <button class="btn alt" type="button" data-rm="${id}" aria-label="Հեռացնել">×</button></span></li>`:''}).join('')}</ul>
+  <p class="note" style="margin-top:14px">Ուղարկեք հայտը WhatsApp-ով մեկ սեղմումով կամ պատճենեք և ուղարկեք Telegram-ով, Viber-ով (+374 44 484421) կամ office@bobashoparm.com հասցեին։</p>
+  <textarea id="lt" aria-label="Հայտի տեքստ">${listText()}</textarea>
+  <div class="da" style="padding:12px 0 0"><button class="btn" type="button" id="cp">Պատճենել հայտը</button><a class="btn alt" href="https://www.instagram.com/bobashoparm/">Instagram</a>${PHONE?`<a class="btn alt" id="wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(listText())}">WhatsApp</a>`:''}</div>`:'<p>Հայտը դատարկ է։ Բացեք ապրանքը և սեղմեք «Ավելացնել հայտին»։</p>';
+  if(!$('#ldlg').open)$('#ldlg').showModal();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.c){cat=t.dataset.c;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));render();$('#main').scrollIntoView({block:'start'});}
+  else if(t.dataset.p)open(t.dataset.p);
+  else if(t.dataset.add){const id=t.dataset.add;if(cart[id])delete cart[id];else cart[id]='1';save();t.textContent=cart[id]?'✓':'+ Հայտ';t.classList.toggle('alt',!cart[id]);}
+  else if(t.hasAttribute('data-close'))t.closest('dialog').close();
+  else if(t.id==='openList')openList();
+  else if(t.dataset.rm){delete cart[t.dataset.rm];save();openList();}
+  else if(t.id==='cp'){const v=$('#lt').value;navigator.clipboard?.writeText(v).then(()=>t.textContent='Պատճենված է ✓',()=>{$('#lt').select();t.textContent='Ընտրեք և պատճենեք'});}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;render();}
+  else if(e.target.dataset.q){cart[e.target.dataset.q]=e.target.value;save();const lt=$('#lt');if(lt)lt.value=listText();}
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+fetch('settings.json').then(r=>r.json()).then(S=>{
+  const r=document.documentElement.style;r.setProperty('--y',S.c1);r.setProperty('--ol',S.c2);
+  if(S.title)document.title=S.title;
+  if(S.sub)$('#sub').textContent=S.sub;
+  if(S.ph1){PHONE=S.ph1;}
+  SHOWP=S.prices!==false;
+  const fp=x=>'+'+x.slice(0,3)+' '+x.slice(3,5)+' '+x.slice(5);
+  const ph=[S.ph1,S.ph2].filter(Boolean);
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+PHONE);
+  $('#fPh').innerHTML=ph.map((x,i)=>`<a href="https://wa.me/${x}">${fp(x)}</a>${i===1?' <small>Վաճառքի մենեջեր</small>':''}`).join('<br>');
+  if(S.addr)$('#fAd').textContent='Ք. Երևան, '+S.addr;
+  if(S.hours)$('#fHr').textContent=S.hours;
+  if(S.mail){$('#fMl').textContent=S.mail;$('#fMl').href='mailto:'+S.mail;}
+  if(S.insta){$('#fIg').textContent='@'+S.insta;$('#fIg').href='https://www.instagram.com/'+S.insta.toLowerCase()+'/';}
+  if(S.channel)$('#chA').href=S.channel;
+  if(S.banner)$('#chT').textContent=S.banner;
+  if(S.offer){$('#offer').textContent=S.offer;$('#offer').hidden=false;}
+  if(S.order&&S.order.length){C.sort((a,b)=>{const ia=S.order.indexOf(a.n),ib=S.order.indexOf(b.n);return (ia<0?99:ia)-(ib<0?99:ib)});$('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');}
+  if(P.length)render();
+}).catch(()=>{});
+fetch('catalog.json').then(r=>r.json()).then(d=>{P=d;C=C.filter(c=>P.some(p=>p.c===c.k));$('#fS').textContent=C.length;$('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');P.forEach(p=>p.v.forEach(v=>V[v.code]={p,v}));Object.keys(cart).forEach(k=>{if(!V[k])delete cart[k]});$('#fN').textContent=P.length;save();render();}).catch(()=>{$('#list').innerHTML='<p class="empty">Կատալոգը չբեռնվեց։ Թարմացրեք էջը կամ գրեք մեզ WhatsApp-ով՝ +374 44 484421։</p>'});
+}
+</script>
+</body>
+</html>
