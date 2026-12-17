@@ -22,4 +22,4 @@ jobs:
           git config user.name "boba-catalog-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A catalog.json settings.json index.html img tools/photos.json
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Auto-sync catalog $(date -u +%Y-%m-%dT%H:%MZ)" && git push; fi
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Auto-sync catalog $(date -u +%Y-%m-%dT%H:%MZ)" && git pull --rebase -X theirs origin main && git push; fi
