@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow
-      - run: python tools/sync.py
+      - run: python -u tools/sync.py
       - name: Commit changes
         run: |
           git config user.name "boba-catalog-bot"
