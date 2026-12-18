@@ -16,6 +16,8 @@ jobs:
           secrets: |
             GAS_KEY
             VERIFY_TOKEN
+            APP_SECRET
         env:
           GAS_KEY: ${{ secrets.GAS_KEY }}
           VERIFY_TOKEN: ${{ secrets.VERIFY_TOKEN }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
