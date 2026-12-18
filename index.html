@@ -124,7 +124,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <span></span><a class="chip" href="#" aria-label="Boba Shop"><img src="img/logo-ys.jpg" alt="Boba Shop" width="300" height="164"></a>
+  <span></span><a class="chip" href="https://bobashoparm.com/" aria-label="Boba Shop"><img src="img/logo-ys.jpg" alt="Boba Shop" width="300" height="164"></a>
   <nav><a class="btn alt" data-wa href="https://wa.me/37444484421">WhatsApp</a><button class="btn y" id="openList" type="button">Հայտ <span class="cnt" id="cnt">0</span></button></nav>
 </div></header>
 
@@ -170,6 +170,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
   </div>
   <div class="contacts">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="fAd">Ք. Երևան, Մովսես Խորենացու 160</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span><a href="https://bobashoparm.com/">bobashoparm.com</a> · <a href="https://t.me/+37444484421">Telegram</a> · <a href="viber://chat?number=%2B37444484421">Viber</a></span></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/></svg><span id="fPh"><a href="https://wa.me/37444484421">+374 44 484421</a><br><a href="https://wa.me/37444484423">+374 44 484423</a> <small>Վաճառքի մենեջեր</small></span></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><a id="fIg" href="https://www.instagram.com/bobashoparm/">@Bobashoparm</a></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="#E0453A" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a id="fMl" href="mailto:office@bobashoparm.com">office@bobashoparm.com</a></div>
@@ -313,7 +314,7 @@ document.addEventListener('input',e=>{
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 fetch('settings.json').then(r=>r.json()).then(S=>{
   const r=document.documentElement.style;r.setProperty('--y',S.c1);r.setProperty('--ol',S.c2);
-  if(S.title)document.title=S.title;
+  if(S.title)
   if(S.sub)$('#sub').textContent=S.sub;
   if(S.ph1){PHONE=S.ph1;}
   SHOWP=S.prices!==false;
