@@ -1,0 +1,1 @@
+Boba Shop INBOX relay (Cloudflare Worker). Receives Meta webhooks (Instagram, Facebook, WhatsApp), checks the signature and forwards messages to the MASTER DATABASE INBOX sheet via Apps Script. Secrets live in GitHub Actions secrets, never in this repo.

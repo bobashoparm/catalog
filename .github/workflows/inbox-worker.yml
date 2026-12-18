@@ -1,0 +1,21 @@
+name: Deploy inbox worker
+on:
+  push:
+    paths: ['inbox-worker/**', '.github/workflows/inbox-worker.yml']
+  workflow_dispatch: {}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: cf33511c9e0326868f1a9f490cdc571b
+          workingDirectory: inbox-worker
+          secrets: |
+            GAS_KEY
+            VERIFY_TOKEN
+        env:
+          GAS_KEY: ${{ secrets.GAS_KEY }}
+          VERIFY_TOKEN: ${{ secrets.VERIFY_TOKEN }}
