@@ -33,7 +33,7 @@ img{max-width:100%;height:auto;display:block}
 .chip{grid-column:2;display:block;height:62px}
 .chip img{height:62px;width:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 .top nav{grid-column:3;justify-self:end;display:flex;gap:8px;align-items:center}
-@media(max-width:520px){.top .wrap{grid-template-columns:auto 1fr}.chip{grid-column:1}.top nav{grid-column:2}}
+@media(max-width:520px){.top nav [data-wa]{display:none}.top .wrap{grid-template-columns:auto 1fr}.chip{grid-column:1}.top nav{grid-column:2}}
 .btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.y{background:var(--ink);color:#fff}
@@ -120,13 +120,15 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 .contacts small{font-size:14px}
 .legal{border-top:1px solid rgba(0,0,0,.15);font-size:13px;padding-block:12px!important;display:block!important}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.shx{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 16px}.shx[hidden]{display:none}.shx .wa{background:#25D366;border-color:#25D366;color:#fff}.shx .tg{background:#229ED9;border-color:#229ED9;color:#fff}.shx .vb{background:#7360F2;border-color:#7360F2;color:#fff}.shtop{position:sticky;top:70px;z-index:40;justify-content:center;background:#fff;padding:10px;border-bottom:2px solid #24130a}
+.rgh{font-size:18px;margin:26px 0 12px}.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.rec .rk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rec.hl{outline:3px solid #ff3d6e}.rec .shx{padding:10px 0 0}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <span></span><a class="chip" href="https://bobashoparm.com/" aria-label="Boba Shop"><img src="img/logo-ys.jpg" alt="Boba Shop" width="300" height="164"></a>
-  <nav><a class="btn alt" data-wa href="https://wa.me/37444484421">WhatsApp</a><button class="btn y" id="openList" type="button">Հայտ <span class="cnt" id="cnt">0</span></button></nav>
-</div></header>
+  <nav><a class="btn alt" data-wa href="https://wa.me/37444484421">WhatsApp</a><button class="btn alt" id="shc" type="button">Կիսվել</button><button class="btn y" id="openList" type="button">Հայտ <span class="cnt" id="cnt">0</span></button></nav>
+</div></header><div class="shx shtop" id="shxTop" hidden></div>
 
 <section class="hero"><div class="wrap">
   <img class="plate" src="img/logo-y.jpg" alt="Boba Shop լոգո" width="1130" height="618">
@@ -215,7 +217,7 @@ let C=[
 {k:'pack',n:'Տարաներ և պարագաներ',e:'Cups & Supplies',img:'img/b-pack.jpg',l:'Բաժակներ, կափարիչներ, ձողիկներ և այլ պարագաներ ըմպելիքների կետի համար։'}
 ];
 
-let P=[];
+let P=[];let RG=[];
 
 const sh=(c,dx,dy)=>`<ellipse cx="${100+dx}" cy="${136+dy}" rx="62" ry="8" fill="#000" opacity=".12"/>`;
 function pic(p){
@@ -262,7 +264,12 @@ let V={};
 $('#fR').textContent=Object.keys(R).length;
 $('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');
 
-function render(){
+function recHTML(k,r){const ks=(r.k||[]).filter(c=>V[c]);return `<div class="rec" id="r-${k}"><h4>${r.n}${r.v?` <small class="note">· ${r.v}</small>`:''}</h4><div class="note">${r.i.join(' · ')}</div><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="rk">${ks.length?`<button class="btn sm" type="button" data-addr="${ks.join(',')}">+ Բաղադրիչները հայտին (${ks.length})</button>`:''}<button class="btn alt sm" type="button" data-shr="${k}">Կիսվել</button></div></div>`}
+function renderRecipes(){
+  const s=q.trim().toLowerCase();
+  $('#list').innerHTML=`<section class="sec"><div class="sh"><span class="ln"></span><span class="sp">✦</span><div><h2>ԲԱՂԱԴՐԱՏՈՄՍԵՐ</h2><p class="en">Menu ideas for your café</p></div><span class="sp">✦</span><span class="ln"></span></div><p class="lead">Պատրաստի բաղադրատոմսեր Boba Shop-ի ապրանքներով։ Մեկ սեղմումով ավելացրեք բոլոր բաղադրիչները հայտին։ Չափաբաժինները սկզբնական են, ճշգրտեք ըստ ձեր մենյուի։</p>`+RG.map(([g,gn])=>{const it=Object.entries(R).filter(([k,r])=>r.g===g&&(!s||(r.n+' '+r.i.join(' ')).toLowerCase().includes(s)));return it.length?`<h3 class="rgh">${gn}</h3><div class="rgrid">${it.map(([k,r])=>recHTML(k,r)).join('')}</div>`:''}).join('')+`</section>`;
+}
+function render(){if(cat==='recipes')return renderRecipes();
   const s=q.trim().toLowerCase();
   const out=C.filter(c=>cat==='all'||c.k===cat).map(c=>{
     const items=P.filter(p=>p.c===c.k&&(!s||(p.n+' '+p.e+' '+p.v.map(v=>v.l).join(' ')).toLowerCase().includes(s)));
@@ -276,10 +283,10 @@ function open(id){
   const p=P.find(x=>x.id===id);if(!p)return;
   const recs=p.r.map(k=>R[k]).filter(Boolean);
   $('#dBody').innerHTML=`<button class="x" type="button" data-close aria-label="Փակել">×</button>
-  <div class="dh">${pic(p)}<div><h2 id="dTitle">${p.n}</h2><div class="en">${p.e}${p.o?' · '+p.o:''}</div></div></div>
+  <div class="dh">${pic(p)}<div><h2 id="dTitle">${p.n}</h2><div class="en">${p.e}${p.o?' · '+p.o:''}</div><button class="btn alt sm" type="button" data-share="${p.v[0].code}" style="margin-top:10px">Կիսվել ընկերոջ հետ</button></div></div><div class="shx" hidden></div>
   <div class="db"><div><h3>Տարբերակներ և գներ</h3><ul class="vars">${p.v.map(v=>`<li><span><b>${v.l}</b><small>կոդ ${v.code}</small></span><span class="vp">${SHOWP?(v.p?fmt(v.p)+(v.u&&v.u!=='հատ'?' / '+v.u:''):'հարցումով'):''}</span><button class="btn ${cart[v.code]?'':'alt'}" type="button" data-add="${v.code}">${cart[v.code]?'✓':'+ Հայտ'}</button></li>`).join('')}</ul></div><div><h3>Ապրանքի մասին</h3><p style="margin:0">${p.d}</p></div>
   <div><h3>Որտեղ օգտագործել</h3><ul>${p.u.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  ${recs.length?`<div><h3>Բաղադրատոմսեր</h3><div style="display:grid;gap:10px">${recs.map(r=>`<div class="rec"><h4>${r.n}</h4><div class="note">${r.i.join(' · ')}</div><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div><p class="note">Չափաբաժինները սկզբնական են, ճշգրտեք ըստ ձեր մենյուի։</p></div>`:''}
+  ${recs.length?`<div><h3>Բաղադրատոմսեր</h3><div style="display:grid;gap:10px">${p.r.filter(k=>R[k]).map(k=>recHTML(k,R[k])).join('')}</div><p class="note">Չափաբաժինները սկզբնական են, ճշգրտեք ըստ ձեր մենյուի։</p></div>`:''}
   </div>
   <div class="da">${PHONE?`<a class="btn alt" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Բարև, հետաքրքրում է՝ '+p.n)}">Հարցնել WhatsApp-ով</a>`:''}</div>`;
   $('#dlg').showModal();
@@ -292,11 +299,18 @@ function openList(){
   const ids=Object.keys(cart);
   $('#lBody').innerHTML=ids.length?`<ul>${ids.map(id=>{const x=V[id];return x?`<li><span>${x.p.n}<small style="display:block;color:var(--soft)">${x.v.l}${x.v.p?' · '+fmt(x.v.p):''}</small></span><span><input type="text" inputmode="text" aria-label="Քանակ" data-q="${id}" value="${cart[id]}"> <button class="btn alt" type="button" data-rm="${id}" aria-label="Հեռացնել">×</button></span></li>`:''}).join('')}</ul>
   <p class="note" style="margin-top:14px">Ուղարկեք հայտը WhatsApp-ով մեկ սեղմումով կամ պատճենեք և ուղարկեք Telegram-ով, Viber-ով (+374 44 484421) կամ office@bobashoparm.com հասցեին։</p>
-  <textarea id="lt" aria-label="Հայտի տեքստ">${listText()}</textarea>
-  <div class="da" style="padding:12px 0 0"><button class="btn" type="button" id="cp">Պատճենել հայտը</button><a class="btn alt" href="https://www.instagram.com/bobashoparm/">Instagram</a>${PHONE?`<a class="btn alt" id="wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(listText())}">WhatsApp</a>`:''}</div>`:'<p>Հայտը դատարկ է։ Բացեք ապրանքը և սեղմեք «Ավելացնել հայտին»։</p>';
+  <textarea id="lt" aria-label="Հայտի տեքստ">${listText()}</textarea><div class="shx" hidden></div>
+  <div class="da" style="padding:12px 0 0"><button class="btn" type="button" id="cp">Պատճենել հայտը</button><button class="btn alt" type="button" id="shl">Ուղարկել ցուցակը գործընկերոջը</button><a class="btn alt" href="https://www.instagram.com/bobashoparm/">Instagram</a>${PHONE?`<a class="btn alt" id="wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(listText())}">WhatsApp</a>`:''}</div>`:'<p>Հայտը դատարկ է։ Բացեք ապրանքը և սեղմեք «Ավելացնել հայտին»։</p>';
   if(!$('#ldlg').open)$('#ldlg').showModal();
 }
 
+async function shareIt(btn,text,url){
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Boba Shop',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const box=(btn.closest('.rec')&&btn.closest('.rec').querySelector('.shx'))||(btn.closest('dialog')?btn.closest('dialog').querySelector('.shx'):document.getElementById('shxTop'));if(!box)return;
+  const en=encodeURIComponent;
+  box.innerHTML=`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${en(text+' '+url)}">WhatsApp</a><a class="btn tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${en(url)}&text=${en(text)}">Telegram</a><a class="btn vb" href="viber://forward?text=${en(text+' '+url)}">Viber</a><button class="btn alt" type="button" data-cpl="${url}">Պատճենել հղումը</button>`;
+  box.hidden=!box.hidden;
+}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.c){cat=t.dataset.c;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));render();$('#main').scrollIntoView({block:'start'});}
@@ -305,6 +319,12 @@ document.addEventListener('click',e=>{
   else if(t.hasAttribute('data-close'))t.closest('dialog').close();
   else if(t.id==='openList')openList();
   else if(t.dataset.rm){delete cart[t.dataset.rm];save();openList();}
+  else if(t.dataset.share){const p=V[t.dataset.share]&&V[t.dataset.share].p;shareIt(t,(p?p.n+'. ':'')+'Տես Boba Shop-ի կատալոգում՝','https://catalog.bobashoparm.com/#p-'+t.dataset.share);}
+  else if(t.id==='shl'){shareIt(t,'Ահա Boba Shop-ի ապրանքների ցուցակը. բացիր հղումը, և այն ինքնաշխատ կավելանա հայտին՝','https://catalog.bobashoparm.com/#add='+Object.keys(cart).join(','));}
+  else if(t.id==='shc'){shareIt(t,'Bubble Tea-ի, թեյի և սուրճի ամբողջ տեսականին՝ մեծածախ գներով և բաղադրատոմսերով՝','https://catalog.bobashoparm.com/');}
+  else if(t.dataset.cpl){navigator.clipboard?.writeText(t.dataset.cpl).then(()=>t.textContent='Պատճենված է ✓');}
+  else if(t.dataset.addr){t.dataset.addr.split(',').forEach(c=>{if(V[c]&&!cart[c])cart[c]='1'});save();t.textContent='✓ Ավելացված է հայտին';}
+  else if(t.dataset.shr){const r=R[t.dataset.shr];const box=t.closest('.rec');let x=box.querySelector('.shx');if(!x){x=document.createElement('div');x.className='shx';x.hidden=true;box.appendChild(x)}shareIt(t,(r?r.n+'. ':'')+'Բաղադրատոմսը Boba Shop-ի կատալոգում՝','https://catalog.bobashoparm.com/#r-'+t.dataset.shr);}
   else if(t.id==='cp'){const v=$('#lt').value;navigator.clipboard?.writeText(v).then(()=>t.textContent='Պատճենված է ✓',()=>{$('#lt').select();t.textContent='Ընտրեք և պատճենեք'});}
 });
 document.addEventListener('input',e=>{
@@ -332,13 +352,14 @@ fetch('settings.json').then(r=>r.json()).then(S=>{
   if(S.order&&S.order.length){C.sort((a,b)=>{const ia=S.order.indexOf(a.n),ib=S.order.indexOf(b.n);return (ia<0?99:ia)-(ib<0?99:ib)});$('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');}
   if(P.length)render();
 }).catch(()=>{});
-fetch('catalog.json').then(r=>r.json()).then(d=>{P=d;C=C.filter(c=>P.some(p=>p.c===c.k));$('#fS').textContent=C.length;$('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');P.forEach(p=>p.v.forEach(v=>V[v.code]={p,v}));Object.keys(cart).forEach(k=>{if(!V[k])delete cart[k]});$('#fN').textContent=P.length;save();render();}).catch(()=>{$('#list').innerHTML='<p class="empty">Կատալոգը չբեռնվեց։ Թարմացրեք էջը կամ գրեք մեզ WhatsApp-ով՝ +374 44 484421։</p>'});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('recipes.json').then(r=>r.json()).catch(()=>null)]).then(([d,rx])=>{if(rx){Object.assign(R,rx.r);RG=rx.g}P=d;C=C.filter(c=>P.some(p=>p.c===c.k));$('#fS').textContent=C.length;$('#tabs').innerHTML=[{k:'all',n:'Բոլորը'}].concat(C).concat(RG.length?[{k:'recipes',n:'Բաղադրատոմսեր'}]:[]).map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('');P.forEach(p=>p.v.forEach(v=>V[v.code]={p,v}));Object.keys(cart).forEach(k=>{if(!V[k])delete cart[k]});$('#fN').textContent=P.length;save();render();}).catch(()=>{$('#list').innerHTML='<p class="empty">Կատալոգը չբեռնվեց։ Թարմացրեք էջը կամ գրեք մեզ WhatsApp-ով՝ +374 44 484421։</p>'});
 (function(){
  function go(){
   if(!P.length)return setTimeout(go,150);
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;let m;
   if(m=h.match(/^add=([\d,]+)/)){m[1].split(',').forEach(c=>{if(V[c]&&!cart[c])cart[c]='1'});save();render();history.replaceState(null,'',location.pathname+location.search);openList();}
   else if(m=h.match(/^p-(\d+)/)){if(V[m[1]])open(V[m[1]].p.id)}
+  else if(m=h.match(/^r-(\w+)/)){cat='recipes';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));render();const e=document.getElementById('r-'+m[1]);if(e){e.scrollIntoView({block:'center'});e.classList.add('hl')}}
   else if(m=h.match(/^c-(\w+)/)){cat=m[1];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));render();$('#main').scrollIntoView({block:'start'})}
  }
  go();window.addEventListener('hashchange',go);

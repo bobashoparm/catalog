@@ -160,6 +160,16 @@ if SHEET:
 for g in G: g['v']=[v for v in g['v'] if not v.get('hide')]
 G[:]=[g for g in G if g['v']]
 
+# recipe library: link to cards and export
+import sys as _s; _s.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from recipes import R as RX, GROUPS as RG
+for key,r in RX.items():
+    for code in r['p']:
+        for g in G:
+            if any(v['code']==code for v in g['v']) and key not in g['r']:
+                g['r']=[key]+g['r']; break
+for g in G: g['r']=g['r'][:5]
+json.dump({'g':RG,'r':{k:{x:r[x] for x in ('n','g','v','i','s','k')} for k,r in RX.items()}},open('recipes.json','w'),ensure_ascii=False,separators=(',',':'))
 PH={os.path.splitext(f)[0] for f in os.listdir('img/p')} if os.path.isdir('img/p') else set()
 out=[]
 for i,g in enumerate(G):
