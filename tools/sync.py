@@ -41,6 +41,7 @@ json.dump(man, open(man_p, 'w'), indent=0, sort_keys=True)
 
 subprocess.run([sys.executable, 'tools/build.py'], check=True)
 subprocess.run([sys.executable, 'tools/seo_ld.py'], check=True)
+subprocess.run([sys.executable, 'tools/pages.py'], check=True)
 for t in ('sheet_rows.json',):
     if os.path.exists(t): os.remove(t)
 print('sync ok', len(rows), 'rows')
