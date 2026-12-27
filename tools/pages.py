@@ -1,6 +1,7 @@
 # SEO pages: one static page per product + one page per flavour + sitemap.xml
 # Runs after build.py / seo_ld.py (called from sync.py). Claude, 26.12.2026
 import json, os, re, shutil, html, urllib.parse, datetime
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(__file__)); from offer_terms import OFFER_TERMS
 
 SITE = 'https://catalog.bobashoparm.com'
 WA = '37444484421'
@@ -119,6 +120,8 @@ def card_html(q):
     pr = q['_vis'][0]
     return f'<a href="/p/{q["_slug"]}/"><img loading="lazy" src="/img/p/{q["ph"]}.jpg" alt="{esc(q["n"])}"><b>{esc(q["n"])}</b><small>{esc(q["_ru"])} · {price(pr)}</small></a>'
 
+
+
 urls = []
 for p in cards:
     vis, ru, en = p['_vis'], p['_ru'], p['_en']
@@ -129,11 +132,11 @@ for p in cards:
     desc = (f"{hy} մեծածախ Երևանում՝ {price(vis[0])}։ {p.get('d','')[:110]} "
             f"{ru} оптом в Ереване — доставка, заказ в WhatsApp.").strip()
     offers = [{"@type": "Offer", "sku": v['code'], "name": f"{hy} {v['l']}", "price": v['p'], "priceCurrency": "AMD",
-               "availability": "https://schema.org/InStock", "url": url} for v in vis if v.get('p')]
-    ld = [{"@context": "https://schema.org", "@type": "Product", "name": f"{hy} | {en} | {ru}", "description": p.get('d', ''),
+               "availability": "https://schema.org/InStock", "url": url, **OFFER_TERMS} for v in vis if v.get('p')]
+    ld = ([] if not offers else [{"@context": "https://schema.org", "@type": "Product", "name": f"{hy} | {en} | {ru}", "description": p.get('d', ''),
            "sku": vis[0]['code'], "image": img_of(p), "brand": {"@type": "Brand", "name": "Boba Shop"}, "url": url,
            **({"offers": offers if len(offers) == 1 else {"@type": "AggregateOffer", "priceCurrency": "AMD", "lowPrice": min(prices),
-               "highPrice": max(prices), "offerCount": len(offers), "offers": offers}} if offers else {})},
+               "highPrice": max(prices), "offerCount": len(offers), "offers": offers}} if offers else {})}]) + [
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Կատալոգ", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": cat_hy, "item": f"{SITE}/#c-{p['c']}"},
